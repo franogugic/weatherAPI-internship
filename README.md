@@ -1,20 +1,53 @@
-# Weather App
+# Weather API
 
-### Flow Diagrams
+Backend for a weather application, built during my internship at DiplomatTech.
+The frontend is in [weatherApi-frontend](https://github.com/franogugic/weatherApi-frontend).
 
-Below are the flow diagrams for the implemented weather API endpoints.
+## Features
 
-#### 1. Fetch Forecast Flow
-This diagram shows the flow for fetching forecast data from the external yr.no API, processing the response, and saving the result to the database.
+- Collects forecasts from the yr.no (MET Norway) API and stores them in a database
+- A background worker refreshes the forecast for all locations every two hours
+- Retries and timeouts for the moments when the external API fails
+- User accounts, favorite locations, unit preferences and a custom dashboard layout
+- Admin endpoints for managing locations
+- AI chat for weather questions (Google Gemini), with rule-based answers as a fallback
 
-![Fetch Forecast Flow](./docs/fetchFlow.png)
+## Tech stack
 
-#### 2. Get Forecast From Database Flow
-This diagram shows the flow for retrieving hourly forecast data from our database together with metadata needed for frontend display.
+- **Backend:** ASP.NET Core (.NET 10), Entity Framework Core
+- **Databases:** SQL Server for forecasts, PostgreSQL for users
+- **Infrastructure:** Docker Compose
 
-![Get Forecast Flow](./docs/getFlow.png)
+## Structure
 
-#### 3. Delete Forecast Fetch Flow
-This diagram shows the flow for deleting a forecast fetch record and handling the not-found scenario.
+```
+src/
+  WeatherAPI.Api             controllers, middleware, configuration
+  WeatherAPI.Application     business logic
+  WeatherAPI.Domain          entities
+  WeatherAPI.Infrastructure  databases, external APIs, background worker
+```
 
-![Delete Forecast Flow](./docs/deleteFlow.png)
+## Run
+
+You need Docker.
+
+```bash
+cp .env.example .env
+docker compose up --build -d
+```
+
+The API runs on http://localhost:5001. Database migrations run on startup.
+
+The AI chat needs a Gemini API key in `.env`. Without it, the chat uses the
+rule-based answers.
+
+## How it works
+
+Fetching and saving a forecast:
+
+![Fetch forecast flow](./docs/fetchFlow.png)
+
+More diagrams: [reading a forecast](./docs/getFlow.png), [deleting a forecast](./docs/deleteFlow.png)
+
+Weather data: [MET Norway](https://api.met.no/)
