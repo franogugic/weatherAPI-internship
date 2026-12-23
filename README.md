@@ -1,7 +1,7 @@
 # Weather API
 
 Backend for a weather application, built during my internship at DiplomatTech.
-The frontend is in [weatherApi-frontend](https://github.com/franogugic/weatherApi-frontend).
+The frontend is in [weatherApi-frontend-internship](https://github.com/franogugic/weatherApi-frontend-internship).
 
 ## Features
 
